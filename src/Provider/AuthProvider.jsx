@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
+import { createUserWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
 import React, { createContext, useEffect, useState } from 'react';
 import { GoogleAuthProvider } from 'firebase/auth';
 import { auth } from '../firebase.init';
@@ -21,10 +21,14 @@ const AuthProvider = ({children}) => {
     const googleSignIn = () =>{
         return signInWithPopup(auth, provider);
     }
-
+    
+    const forgotPassword = (email) =>{
+        return sendPasswordResetEmail(auth, email);
+    }
     const signOutUser = () =>{
         return signOut(auth, provider);
     }
+
 
     useEffect(()=>{
         const unsubscribe = onAuthStateChanged(auth, (currentUser)=>{
@@ -45,6 +49,7 @@ const AuthProvider = ({children}) => {
         loading,
         setLoading,
         googleSignIn,
+        forgotPassword,
         signOutUser
        
     }

@@ -1,40 +1,86 @@
-import { Component, StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import {
-  createBrowserRouter,
-  RouterProvider,
-} from "react-router";
-import MainLayout from './Layouts/MainLayout.jsx';
-import Register from './Components/Register.jsx';
-import Login from './Components/Login.jsx';
-import PrivateRoute from './Provider/PrivateRoute.jsx';
-import MyRecipes from './Components/MyRecipes.jsx';
-import AuthProvider from './Provider/AuthProvider.jsx';
+import React from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+
+import MainLayout from "./Layouts/MainLayout.jsx";
+import Register from "./Components/Register.jsx";
+import Login from "./Components/Login.jsx";
+import MyRecipes from "./Components/MyRecipes.jsx";
+import AddRecipes from "./Components/AddRecipes.jsx";
+import ForgotPassword from "./Components/ForgotPassword.jsx";
+import PrivateRoute from "./Provider/PrivateRoute.jsx";
+import AuthProvider from "./Provider/AuthProvider.jsx";
+import Home from "./Layouts/Home.jsx";
+import AllRecipes from "./Components/AllRecipes.jsx";
+import UpdateProfile from "./Components/UpdateProfile.jsx";
+import Profile from "./Pages/Profile.jsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    Component: MainLayout,
+    element: <MainLayout />,
     children: [
       {
-        path: 'register', Component: Register
+        index: true,
+        Component: Home,
       },
       {
-        path: '/login', Component: Login
+        path: "register",
+        element: <Register />,
       },
-     {
-       path: '/my-recipes', element: <PrivateRoute><MyRecipes></MyRecipes></PrivateRoute>
-     }
-    ]
+      {
+        path: "login",
+        element: <Login />,
+      },
+      {
+        path: "forgot-password",
+        element: <ForgotPassword />,
+      },
+      {
+        path: "all-recipes",
+        Component: AllRecipes,
+      },
+      {
+        path: "my-recipes",
+        element: (
+          <PrivateRoute>
+            <MyRecipes />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "add-recipes",
+        element: (
+          <PrivateRoute>
+            <AddRecipes />
+          </PrivateRoute>
+        ),
+      },
+       {
+        path: "profile",
+        element: (
+          <PrivateRoute>
+            <Profile />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "update-profile",
+        element: (
+          <PrivateRoute>
+            <UpdateProfile />
+          </PrivateRoute>
+        ),
+      },
+    ],
   },
 ]);
-  
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-     <AuthProvider>
-        <RouterProvider router={router} />
-     </AuthProvider>
-  </StrictMode>,
-)
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  </React.StrictMode>
+);

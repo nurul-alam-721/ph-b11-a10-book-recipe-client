@@ -5,7 +5,7 @@ import Swal from "sweetalert2";
 
 const Header = () => {
   const { user, signOutUser } = use(AuthContext);
-
+  console.log(user);
   const handleSignOut = () => {
     signOutUser().then(() => {
       Swal.fire({
@@ -44,7 +44,7 @@ const Header = () => {
   );
   return (
     <div>
-      <div className="navbar bg-base-100 shadow-sm">
+      <div className="navbar bg-base-100 shadow-sm mx-auto">
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -77,11 +77,24 @@ const Header = () => {
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">{navLinks}</ul>
         </div>
-        <div className="navbar-end">
+        <div className="navbar-end flex gap-2">
           {user && (
-            <button onClick={handleSignOut}>
-              <Link to={"/login"}>Sign Out</Link>
+            <button
+              onClick={handleSignOut}
+              className="px-8 py-2 rounded-full font-semibold text-purple-700 bg-white border-2 border-gradient-to-r from-purple-500 via-pink-500 to-red-500 hover:text-white hover:bg-gradient-to-r hover:from-purple-600 hover:via-pink-600 hover:to-red-600 transition"
+            >
+              Sign Out
             </button>
+          )}
+          {user?.photoURL && (
+            <div className="avatar">
+              <div className="ring-primary ring-offset-base-100 w-10 rounded-full ring-2 ring-offset-2">
+                <Link to={"/profile"}>
+                  {" "}
+                  <img src={user.photoURL} alt="User Avatar" />
+                </Link>
+              </div>
+            </div>
           )}
         </div>
       </div>

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AuthContext } from "../Provider/AuthProvider";
 import Swal from "sweetalert2";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { updateProfile } from "firebase/auth";
 
 const Register = () => {
   const { createUser, setUser } = useContext(AuthContext);
@@ -17,6 +18,8 @@ const Register = () => {
     const photo = form.photo.value;
     const agree = form.privacy.checked;
 
+    console.log(name, email, password, photo);
+
     if (!agree) {
       Swal.fire("Please agree to the Privacy Policy.");
       return;
@@ -24,9 +27,19 @@ const Register = () => {
 
     createUser(email, password)
       .then((result) => {
-        setUser(result.user);
-        Swal.fire("Success", "Account created successfully!", "success");
-        form.reset();
+        const user = result.user;
+        updateProfile(user, {
+          displayName: name,
+          photoURL: photo,
+        })
+          .then(() => {
+            setUser({ ...user, displayName: name, photoURL: photo });
+            Swal.fire("Success", "Account created successfully!", "success");
+            form.reset();
+          })
+          .catch((error) => {
+            Swal.fire("Error", error.message, "error");
+          });
       })
       .catch((error) => {
         Swal.fire("Error", error.message, "error");
@@ -35,7 +48,7 @@ const Register = () => {
 
   return (
     <div className="min-h-screen bg-base-200 flex items-center justify-center px-4">
-      <div className="card w-full max-w-sm shadow-2xl bg-blue-100 p-6">
+      <div className="card w-full max-w-sm shadow-2xl bg-blue-100 p-6 my-8">
         <h2 className="text-2xl font-bold text-center mb-6 text-blue-500">
           Create Your Account
         </h2>
@@ -72,9 +85,13 @@ const Register = () => {
               />
               <span
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute top-3 right-3 text-xl cursor-pointer"
+                className="absolute top-3 right-5 text-xl cursor-pointer z-1"
               >
-                {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+                {showPassword ? (
+                  <AiOutlineEyeInvisible size={15} />
+                ) : (
+                  <AiOutlineEye size={15} />
+                )}
               </span>
             </div>
           </div>
@@ -84,28 +101,29 @@ const Register = () => {
               type="text"
               name="photo"
               className="input input-bordered w-full bg-white rounded-full"
-              placeholder="Profile Image Link" required
+              placeholder="Profile Image Link"
+              required
             />
           </div>
-         <div className="form-control">
-  <label className="label cursor-pointer flex items-center gap-2 text-sm text-gray-800">
-    <input
-      type="checkbox"
-      name="privacy"
-      required
-      className="checkbox checkbox-xs bg-white border-gray-400 text-blue-600"
-    />
-    <span>
-      Agree with our Terms and Policy
-    </span>
-  </label>
-</div>
+          <div className="form-control">
+            <label className="label cursor-pointer flex items-center gap-2 text-sm text-gray-800">
+              <input
+                type="checkbox"
+                name="privacy"
+                required
+                className="checkbox checkbox-xs bg-white border-gray-400 text-blue-600"
+              />
+              <span className="text-gray-600 text-xs">
+                Agree with our Terms and Conditions.
+              </span>
+            </label>
+          </div>
 
           <button
             type="submit"
             className="btn bg-purple-900 text-white rounded-full w-full mt-2"
           >
-            Register
+            <Link to={"/login"}>Register</Link>
           </button>
         </form>
         <p className="mt-4 text-sm text-center text-gray-700">
