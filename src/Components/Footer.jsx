@@ -1,10 +1,20 @@
 import React from "react";
+import { Link } from "react-router";
 
 const Footer = () => {
   return (
     <div>
       <footer className="footer flex flex-col text-center items-center sm:footer-horizontal bg-neutral text-neutral-content py-10">
-        <h3 className="text-3xl font-bold text-blue-300">Recipe Book</h3>
+        <Link to="/" className="flex items-center group">
+          <img
+            src="https://i.ibb.co/3ZQ9FDM/recipe-book.png"
+            alt="Logo"
+            className="w-10 h-10 rounded-full"
+          />
+          <h1 className="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 text-transparent bg-clip-text group-hover:from-purple-700 group-hover:to-cyan-600 transition">
+            RecipeBook
+          </h1>
+        </Link>
         <nav>
           <h6 className="footer-title">Contact Us</h6>
           <div className="grid grid-flow-col gap-4">
@@ -43,9 +53,10 @@ const Footer = () => {
             </a>
           </div>
         </nav>
-            <div className="flex text-xs text-gray-300">
-              Copyright © {new Date().getFullYear()} - All right reserved by <span className="font-semibold text-blue-200"> Recipe Book</span>
-            </div>
+        <div className="flex text-xs text-gray-300">
+          Copyright © {new Date().getFullYear()} - All right reserved by{" "}
+          <span className="font-semibold text-blue-200"> Recipe Book</span>
+        </div>
       </footer>
     </div>
   );

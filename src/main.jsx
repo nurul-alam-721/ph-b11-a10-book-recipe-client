@@ -23,7 +23,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component: Home,
+        element: <Home />,
       },
       {
         path: "register",
@@ -39,7 +39,8 @@ const router = createBrowserRouter([
       },
       {
         path: "all-recipes",
-        Component: AllRecipes,
+         loader: ()=>fetch('/recipesData.json').then(res=>res.json()),
+        element: <AllRecipes />,
       },
       {
         path: "my-recipes",
@@ -57,7 +58,7 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
-       {
+      {
         path: "profile",
         element: (
           <PrivateRoute>
