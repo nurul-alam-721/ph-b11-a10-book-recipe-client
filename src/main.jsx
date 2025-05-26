@@ -47,6 +47,7 @@ const router = createBrowserRouter([
       },
       {
         path: "my-recipes",
+        loader: ()=>fetch('http://localhost:5000/my-recipes').then(res=>res.json()),
         element: (
           <PrivateRoute>
             <MyRecipes />

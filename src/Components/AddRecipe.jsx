@@ -36,12 +36,21 @@ const AddRecipe = () => {
       likeCount: 0,
     };
 
-    fetch("http://localhost:5000/recipes", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(newRecipe),
-    })
-      .then((res) => res.json())
+    // Save to both "recipes" and "my-recipes"
+    const saveEndpoints = [
+      "http://localhost:5000/recipes",
+      "http://localhost:5000/my-recipes",
+    ];
+
+    Promise.all(
+      saveEndpoints.map((url) =>
+        fetch(url, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(newRecipe),
+        })
+      )
+    )
       .then(() => {
         form.reset();
         Swal.fire({
@@ -54,114 +63,89 @@ const AddRecipe = () => {
         navigate("/all-recipes");
       })
       .catch(() => console.log("Failed to add recipe"));
-      
   };
 
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto p-8 bg-white dark:bg-gray-800 shadow-lg rounded-xl border border-gray-200 dark:border-gray-700">
-        <h2 className="text-3xl font-bold mb-8 text-center text-white">
-          Add A New Recipe
+    <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="card w-full max-w-2xl shadow-2xl bg-blue-100 p-6">
+        <h2 className="text-2xl font-bold text-center mb-6 text-blue-500">
+          Add New Recipe
         </h2>
-        <form
-          onSubmit={handleSubmitRecipe}
-          className="flex flex-col gap-6 w-full"
-        >
-          <div className="space-y-1">
-            <label className="text-gray-700 dark:text-gray-300 font-medium">Title</label>
-            <input
-              name="title"
-              type="text"
-              required
-              placeholder="Recipe title"
-              className="input input-bordered w-full bg-white dark:bg-gray-700 dark:text-white dark:border-gray-600"
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-gray-700 dark:text-gray-300 font-medium">Image URL</label>
-            <input
-              name="image"
-              type="text"
-              required
-              placeholder="https://example.com/image.jpg"
-              className="input input-bordered w-full bg-white dark:bg-gray-700 dark:text-white dark:border-gray-600"
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-gray-700 dark:text-gray-300 font-medium">Ingredients</label>
-            <textarea
-              name="ingredients"
-              required
-              placeholder="Enter ingredients, separated by commas"
-              className="textarea textarea-bordered w-full bg-white dark:bg-gray-700 dark:text-white dark:border-gray-600"
-              rows={3}
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-gray-700 dark:text-gray-300 font-medium">Instructions</label>
-            <textarea
-              name="instructions"
-              required
-              placeholder="Enter instructions, separated by periods"
-              className="textarea textarea-bordered w-full bg-white dark:bg-gray-700 dark:text-white dark:border-gray-600"
-              rows={5}
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-gray-700 dark:text-gray-300 font-medium">Cuisine Type</label>
-            <select
-              name="cuisineType"
-              required
-              className="select select-bordered w-full bg-white dark:bg-gray-700 dark:text-white dark:border-gray-600"
-            >
-              <option disabled value="">
-                Select cuisine type
-              </option>
-              <option>Italian</option>
-              <option>Mexican</option>
-              <option>Indian</option>
-              <option>Chinese</option>
-              <option>Others</option>
-            </select>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-gray-700 dark:text-gray-300 font-medium">Preparation Time (minutes)</label>
-            <input
-              name="prepTime"
-              type="number"
-              required
-              placeholder="30"
-              className="input input-bordered w-full bg-white dark:bg-gray-700 dark:text-white dark:border-gray-600"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-gray-700 dark:text-gray-300 font-medium">Categories</label>
-            <div className="flex flex-wrap gap-4">
-              {["Breakfast", "Lunch", "Dinner", "Dessert", "Vegan"].map((cat) => (
-                <label key={cat} className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    name="categories"
-                    value={cat}
-                    className="checkbox checkbox-primary dark:checkbox-accent"
-                  />
-                  <span className="text-gray-700 dark:text-gray-300">{cat}</span>
-                </label>
-              ))}
+        <form onSubmit={handleSubmitRecipe} className="space-y-4 text-black">
+          <input
+            name="title"
+            type="text"
+            required
+            placeholder="Recipe title"
+            className="input input-bordered w-full bg-white rounded-2xl"
+          />
+          <input
+            name="image"
+            type="text"
+            required
+            placeholder="Image URL"
+            className="input input-bordered w-full bg-white rounded-2xl"
+          />
+          <textarea
+            name="ingredients"
+            required
+            placeholder="Ingredients (comma separated)"
+            className="textarea textarea-bordered w-full bg-white rounded-2xl"
+            rows={2}
+          />
+          <textarea
+            name="instructions"
+            required
+            placeholder="Instructions (period separated)"
+            className="textarea textarea-bordered w-full bg-white rounded-2xl"
+            rows={3}
+          />
+          <select
+            name="cuisineType"
+            required
+            className="select select-bordered w-full bg-white rounded-2xl"
+          >
+            <option disabled value="">
+              Select cuisine type
+            </option>
+            <option>Italian</option>
+            <option>Mexican</option>
+            <option>Indian</option>
+            <option>Chinese</option>
+            <option>Others</option>
+          </select>
+          <input
+            name="prepTime"
+            type="number"
+            required
+            placeholder="Preparation Time (minutes)"
+            className="input input-bordered w-full bg-white rounded-2xl"
+          />
+          <div>
+            <label className="block text-sm font-medium text-blue-700 mb-1">
+              Categories
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {["Breakfast", "Lunch", "Dinner", "Dessert", "Vegan"].map(
+                (cat) => (
+                  <label key={cat} className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value={cat}
+                      className="checkbox checkbox-primary"
+                    />
+                    <span className="text-sm">{cat}</span>
+                  </label>
+                )
+              )}
             </div>
           </div>
-
           <button
             type="submit"
-            className="mt-6 btn  text-white border-0 bg-blue-500 w-full py-3 text-lg font-medium rounded-full"
+            className="btn bg-blue-500 rounded-full w-full mt-2 text-white"
           >
-            Add Recipe
+            Submit Recipe
           </button>
         </form>
       </div>
