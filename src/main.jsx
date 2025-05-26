@@ -38,8 +38,11 @@ const router = createBrowserRouter([
         element: <ForgotPassword />,
       },
       {
+        path: '/top-recipes'
+      },
+      {
         path: "all-recipes",
-         loader: ()=>fetch('/recipesData.json').then(res=>res.json()),
+         loader: ()=>fetch('http://localhost:5000/recipes').then(res=>res.json()),
         element: <AllRecipes />,
       },
       {
