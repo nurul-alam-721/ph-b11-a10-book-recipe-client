@@ -15,6 +15,8 @@ import Home from "./Layouts/Home.jsx";
 import AllRecipes from "./Components/AllRecipes.jsx";
 import UpdateProfile from "./Components/UpdateProfile.jsx";
 import Profile from "./Pages/Profile.jsx";
+import RecipeDetails from "./Components/RecipeDetails.jsx";
+import MyRecipeDetails from "./Components/MyRecipeDetails.jsx";
 
 const router = createBrowserRouter([
   {
@@ -46,14 +48,25 @@ const router = createBrowserRouter([
         element: <AllRecipes />,
       },
       {
-        path: "my-recipes",
+        path: 'recipes/:id',
+        loader: ({params})=>fetch(`http://localhost:5000/recipes/${params.id}`),
+        Component: RecipeDetails
+      },
+      {
+        path: 'my-recipes',
         loader: ()=>fetch('http://localhost:5000/my-recipes').then(res=>res.json()),
         element: (
           <PrivateRoute>
             <MyRecipes />
           </PrivateRoute>
-        ),
+        )
       },
+      {
+        path: 'my-recipes/:id',
+        loader: ({params})=>fetch(`http://localhost:5000/my-recipes/${params.id}`),
+        Component: MyRecipeDetails
+      },
+      
       {
         path: "add-recipe",
         element: (
