@@ -1,10 +1,11 @@
 import React from 'react';
 import AllRecipes from '../Components/AllRecipes';
+import Banner from '../Components/Banner';
 
 const Home = () => {
     return (
         <div>
-           <AllRecipes></AllRecipes>
+           <Banner></Banner>
         </div>
     );
 };

@@ -7,7 +7,7 @@ import MainLayout from "./Layouts/MainLayout.jsx";
 import Register from "./Components/Register.jsx";
 import Login from "./Components/Login.jsx";
 import MyRecipes from "./Components/MyRecipes.jsx";
-import AddRecipes from "./Components/AddRecipes.jsx";
+import AddRecipe from "./Components/AddRecipe.jsx";
 import ForgotPassword from "./Components/ForgotPassword.jsx";
 import PrivateRoute from "./Provider/PrivateRoute.jsx";
 import AuthProvider from "./Provider/AuthProvider.jsx";
@@ -51,10 +51,10 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "add-recipes",
+        path: "add-recipe",
         element: (
           <PrivateRoute>
-            <AddRecipes />
+            <AddRecipe />
           </PrivateRoute>
         ),
       },
