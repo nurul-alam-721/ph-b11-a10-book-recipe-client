@@ -17,6 +17,15 @@ import UpdateProfile from "./Components/UpdateProfile.jsx";
 import Profile from "./Pages/Profile.jsx";
 import RecipeDetails from "./Components/RecipeDetails.jsx";
 import MyRecipeDetails from "./Components/MyRecipeDetails.jsx";
+import TopRecipes from "./Components/TopRecipes.jsx";
+
+// Safe JSON loader helper
+const safeJson = async (res, errorMessage) => {
+  if (!res.ok) {
+    throw new Error(errorMessage);
+  }
+  return res.json();
+};
 
 const router = createBrowserRouter([
   {
@@ -40,33 +49,35 @@ const router = createBrowserRouter([
         element: <ForgotPassword />,
       },
       {
-        path: '/top-recipes'
+        path: "top-recipes",
+        element: <TopRecipes />,
       },
       {
         path: "all-recipes",
-         loader: ()=>fetch('http://localhost:5000/recipes').then(res=>res.json()),
+        loader: () =>
+          fetch("http://localhost:5000/recipes").then((res) =>
+            safeJson(res, "Failed to load all recipes")
+          ),
         element: <AllRecipes />,
       },
       {
-        path: 'recipes/:id',
-        loader: ({params})=>fetch(`http://localhost:5000/recipes/${params.id}`),
-        Component: RecipeDetails
+        path: "recipes/:id",
+        loader: ({ params }) =>
+          fetch(`http://localhost:5000/recipes/${params.id}`).then(res=>res.json()),
+        element: <RecipeDetails />,
       },
       {
-        path: 'my-recipes',
-        loader: ()=>fetch('http://localhost:5000/my-recipes').then(res=>res.json()),
+        path: "my-recipes",
         element: (
           <PrivateRoute>
             <MyRecipes />
           </PrivateRoute>
-        )
+        ),
       },
       {
-        path: 'my-recipes/:id',
-        loader: ({params})=>fetch(`http://localhost:5000/my-recipes/${params.id}`),
-        Component: MyRecipeDetails
+        path: "my-recipes/:id",
+        element: <MyRecipeDetails />,
       },
-      
       {
         path: "add-recipe",
         element: (

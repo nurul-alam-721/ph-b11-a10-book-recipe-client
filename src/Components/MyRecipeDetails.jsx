@@ -21,31 +21,43 @@ const MyRecipeDetails = () => {
   } = recipe;
 
   const handleDeleteRecipe = (id) => {
-    Swal.fire({
-      title: "Are you sure you want to delete this recipe?",
-      text: "You won't be able to revert this!",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, delete it!",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        fetch(`http://localhost:5000/my-recipes/${id}`, {
-          method: "DELETE",
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            console.log('Data after delete:', data);
+  Swal.fire({
+    title: "Are you sure you want to delete this recipe?",
+    text: "You won't be able to revert this!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Yes, delete it!",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      fetch(`http://localhost:5000/my-recipes/${id}`, {
+        method: "DELETE",
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.success) {
             Swal.fire({
               title: "Deleted!",
-              text: "The recipe has been deleted successfully.",
+              text: "Recipe has been removed from everywhere.",
               icon: "success",
             });
+          } else {
+            throw new Error("Delete failed");
+          }
+        })
+        .catch((err) => {
+          console.error(err);
+          Swal.fire({
+            title: "Error!",
+            text: "Something went wrong.",
+            icon: "error",
           });
-      }
-    });
-  };
+        });
+    }
+  });
+};
+
 
   return (
     <section className="min-h-screen py-10 px-4">

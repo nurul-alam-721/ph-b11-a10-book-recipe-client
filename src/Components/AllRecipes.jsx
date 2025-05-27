@@ -15,7 +15,7 @@ const AllRecipes = () => {
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 p-4 rounded-xl shadow-xl">
         {recipes.map((recipe) => (
-          <Recipe key={recipe.id} recipe={recipe}></Recipe>
+          <Recipe key={recipe._id} recipe={recipe}></Recipe>
         ))}
       </div>
     </div>
