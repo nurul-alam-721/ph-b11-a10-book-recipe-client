@@ -16,8 +16,9 @@ import AllRecipes from "./Components/AllRecipes.jsx";
 import UpdateProfile from "./Components/UpdateProfile.jsx";
 import Profile from "./Pages/Profile.jsx";
 import RecipeDetails from "./Components/RecipeDetails.jsx";
-import MyRecipeDetails from "./Components/MyRecipeDetails.jsx";
 import TopRecipes from "./Components/TopRecipes.jsx";
+import MyRecipesDetails from "./Components/MyRecipesDetails.jsx";
+import UpdateRecipe from "./Components/UpdateRecipe.jsx";
 
 // Safe JSON loader helper
 const safeJson = async (res, errorMessage) => {
@@ -63,7 +64,9 @@ const router = createBrowserRouter([
       {
         path: "recipes/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:5000/recipes/${params.id}`).then(res=>res.json()),
+          fetch(`http://localhost:5000/recipes/${params.id}`).then((res) =>
+            res.json()
+          ),
         element: <RecipeDetails />,
       },
       {
@@ -75,14 +78,34 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "my-recipes/:id",
-        element: <MyRecipeDetails />,
+        path: "my-recipes/:email",
+        loader: ({ params }) =>
+          fetch(`http://localhost:5000/recipes/${params.email}`).then((res) =>
+            res.json()
+          ),
+        element: (
+          <PrivateRoute>
+            <MyRecipesDetails />
+          </PrivateRoute>
+        ),
       },
       {
         path: "add-recipe",
         element: (
           <PrivateRoute>
             <AddRecipe />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "update-recipe/:id",
+        loader: ({ params }) =>
+          fetch(`http://localhost:5000/recipes/${params.id}`).then((res) =>
+            res.json()
+          ),
+        element: (
+          <PrivateRoute>
+            <UpdateRecipe />
           </PrivateRoute>
         ),
       },

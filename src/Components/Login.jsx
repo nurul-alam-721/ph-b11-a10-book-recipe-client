@@ -92,7 +92,7 @@ const Login = () => {
               </span>
             </div>
           </div>
-          <button type="submit" className="btn bg-purple-900 rounded-full w-full mt-2">
+          <button type="submit" className="btn bg-purple-900 text-white rounded-full w-full mt-2">
             Login
           </button>
         </form>

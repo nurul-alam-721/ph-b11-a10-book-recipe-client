@@ -1,14 +1,9 @@
 import React from "react";
-import { useLoaderData, useNavigate } from "react-router-dom";
+import { useLoaderData} from "react-router-dom";
 import { FaThumbsUp } from "react-icons/fa";
-import { BiEdit } from "react-icons/bi";
-import { MdDeleteForever } from "react-icons/md";
-import Swal from "sweetalert2";
 
 const RecipeDetails = () => {
   const recipe = useLoaderData();
-  const navigate = useNavigate();
-
   const {
     _id,
     image,
@@ -20,49 +15,6 @@ const RecipeDetails = () => {
     ingredients,
     instructions,
   } = recipe;
-
-  const handleDeleteRecipe = (id) => {
-    Swal.fire({
-      title: "Are you sure you want to delete this recipe?",
-      text: "You won't be able to revert this!",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, delete it!",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        fetch(`http://localhost:5000/recipes/${id}`, {
-          method: "DELETE",
-        })
-          .then((res) => {
-            if (!res.ok) {
-              throw new Error("Failed to delete recipe");
-            }
-            return res.json();
-          })
-          .then((data) => {
-            console.log('data after delete', data);
-            Swal.fire({
-                title: "Deleted!",
-                text: "Recipe has been removed from everywhere.",
-                icon: "success",
-              }).then(() => {
-                navigate("/my-recipes");
-              });
-          })
-          .catch((err) => {
-            console.error(err);
-            Swal.fire({
-              title: "Error!",
-              text: "Something went wrong.",
-              icon: "error",
-            });
-          });
-      }
-    });
-  };
-
 
   return (
     <section className="min-h-screen py-10 px-4">
@@ -95,18 +47,6 @@ const RecipeDetails = () => {
             </div>
           </div>
 
-          <div className="gap-4 flex">
-            <button className="btn bg-green-500 border-0">
-              <BiEdit size={20}></BiEdit> Edit
-            </button>
-            <button
-              onClick={() => handleDeleteRecipe(_id)}
-              className="btn btn-error text-white"
-            >
-              <MdDeleteForever size={20} /> Delete
-            </button>
-          </div>
-
           <hr className="border-blue-200" />
 
           <div className="w-full flex flex-col lg:flex-row gap-8">
@@ -115,8 +55,8 @@ const RecipeDetails = () => {
                 Ingredients
               </h3>
               <ul className="list-disc list-inside space-y-2 text-gray-800">
-                {ingredients?.map((item, idx) => (
-                  <li key={idx}>{item}</li>
+                {ingredients?.map((item, index) => (
+                  <li key={index}>{item}</li>
                 ))}
               </ul>
             </div>
@@ -126,8 +66,8 @@ const RecipeDetails = () => {
                 Instructions
               </h3>
               <ol className="list-decimal list-inside space-y-2 text-gray-800 max-h-80 overflow-y-auto pr-2">
-                {instructions?.map((step, idx) => (
-                  <li key={idx}>{step}</li>
+                {instructions?.map((step, index) => (
+                  <li key={index}>{step}</li>
                 ))}
               </ol>
             </div>
