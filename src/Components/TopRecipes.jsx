@@ -6,7 +6,7 @@ import Recipe from "./Recipe";
 const TopRecipes = ({topRecipes}) => {
   return (
     <section>
-      <h2 className="text-3xl text-center font-bold text-blue-500 mb-4">
+      <h2 className="text-3xl text-center font-bold text-blue-500 mb-4 my-8">
         Top 6 Recipes
       </h2>
 

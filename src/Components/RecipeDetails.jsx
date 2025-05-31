@@ -108,7 +108,7 @@ const RecipeDetails = () => {
             <hr className="border-blue-200" />
 
             <div className="grid lg:grid-cols-2 gap-8">
-              <Slide triggerOnce direction="left" delay={600}>
+              <div triggerOnce delay={600}>
                 <div className="group bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl shadow-lg hover:shadow-2xl transform hover:scale-105 transition duration-500 border border-blue-200/50">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center">
@@ -119,7 +119,7 @@ const RecipeDetails = () => {
                     </h3>
                   </div>
                   
-                  <div className="space-y-3 max-h-80 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-blue-500 scrollbar-track-blue-100">
+                  <div className="space-y-3 max-h-80 overflow-y-auto pr-2">
                     {ingredients?.map((item, idx) => (
                       <Fade key={idx} triggerOnce direction="up" delay={700 + idx * 50}>
                         <div className="flex items-center gap-3 p-3 bg-white/70 rounded-lg hover:bg-white/90 transition duration-300 border border-blue-200/30">
@@ -130,9 +130,9 @@ const RecipeDetails = () => {
                     ))}
                   </div>
                 </div>
-              </Slide>
+              </div>
 
-              <Slide triggerOnce direction="right" delay={700}>
+              <div triggerOnce delay={700}>
                 <div className="group bg-gradient-to-br from-purple-50 to-pink-100 p-8 rounded-2xl shadow-lg hover:shadow-2xl transform hover:scale-105 transition duration-500 border border-purple-200/50">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
@@ -143,7 +143,7 @@ const RecipeDetails = () => {
                     </h3>
                   </div>
                   
-                  <div className="space-y-4 max-h-80 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-purple-500 scrollbar-track-purple-100">
+                  <div className="space-y-4 max-h-80 overflow-y-auto pr-2">
                     {instructions?.map((step, idx) => (
                       <Fade key={idx} triggerOnce direction="up" delay={800 + idx * 100}>
                         <div className="flex gap-4 p-4 bg-white/70 rounded-lg hover:bg-white/90 transition duration-300 border border-purple-200/30">
@@ -156,7 +156,7 @@ const RecipeDetails = () => {
                     ))}
                   </div>
                 </div>
-              </Slide>
+              </div>
             </div>
           </div>
         </div>

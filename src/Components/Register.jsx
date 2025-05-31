@@ -18,8 +18,6 @@ const Register = () => {
     const photo = form.photo.value;
     const agree = form.privacy.checked;
 
-    console.log(name, email, password, photo);
-
     if (!agree) {
       Swal.fire("Please agree to the Privacy Policy.");
       return;
@@ -47,88 +45,70 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-base-200 flex items-center justify-center px-4">
-      <div className="card w-full max-w-sm shadow-2xl bg-blue-100 p-6 my-8">
-        <h2 className="text-2xl font-bold text-center mb-6 text-blue-500">
+    <div className="min-h-screen flex items-center justify-center py-8 font-inter px-4">
+      <div className="card w-full max-w-md shadow-2xl bg-white p-8 rounded-3xl">
+        <h2 className="text-3xl font-extrabold text-center mb-8 text-blue-600">
           Create Your Account
         </h2>
-        <form onSubmit={handleRegister} className="space-y-4 text-black">
-          <div>
-            <label className="label">Name</label>
+        <form onSubmit={handleRegister} className="space-y-6 text-gray-800">
+          <input
+            name="name"
+            type="text"
+            required
+            placeholder="Your full name"
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+          />
+          <input
+            name="email"
+            type="email"
+            required
+            placeholder="Your email"
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+          />
+          <div className="relative">
             <input
-              type="text"
-              name="name"
-              className="input input-bordered w-full bg-white rounded-full"
-              placeholder="Your full name"
+              type={showPassword ? "text" : "password"}
+              name="password"
               required
+              placeholder="Input Your Password"
+              className="input input-bordered w-full pr-10 bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute top-3 right-5 text-gray-500 hover:text-gray-700 transition-colors"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <AiOutlineEyeInvisible size={20} /> : <AiOutlineEye size={20} />}
+            </button>
           </div>
-          <div>
-            <label className="label">Email</label>
+          <input
+            name="photo"
+            type="text"
+            required
+            placeholder="Profile Image Link"
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+          />
+          <label className="flex items-center gap-2 text-gray-700 text-sm">
             <input
-              type="email"
-              name="email"
-              className="input input-bordered w-full bg-white rounded-full"
-              placeholder="Your email"
+              type="checkbox"
+              name="privacy"
               required
+              className="checkbox checkbox-xs bg-white border-gray-400 text-blue-600"
             />
-          </div>
-          <div>
-            <label className="label">Password</label>
-            <div className="relative">
-              <input
-                type={showPassword ? "text" : "password"}
-                name="password"
-                className="input input-bordered w-full pr-10 bg-white rounded-full"
-                placeholder="Input Your Password"
-                required
-              />
-              <span
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute top-3 right-5 text-xl cursor-pointer z-1"
-              >
-                {showPassword ? (
-                  <AiOutlineEyeInvisible size={15} />
-                ) : (
-                  <AiOutlineEye size={15} />
-                )}
-              </span>
-            </div>
-          </div>
-          <div>
-            <label className="label">Photo URL</label>
-            <input
-              type="text"
-              name="photo"
-              className="input input-bordered w-full bg-white rounded-full"
-              placeholder="Profile Image Link"
-              required
-            />
-          </div>
-          <div className="form-control">
-            <label className="label cursor-pointer flex items-center gap-2 text-sm text-gray-800">
-              <input
-                type="checkbox"
-                name="privacy"
-                required
-                className="checkbox checkbox-xs bg-white border-gray-400 text-blue-600"
-              />
-              <span className="text-gray-600 text-xs">
-                Agree with our Terms and Conditions.
-              </span>
-            </label>
-          </div>
+            Agree with our Terms and Conditions.
+          </label>
 
           <button
             type="submit"
-            className="btn bg-purple-900 text-white rounded-full w-full mt-2"
+            className="w-full py-3 px-6 bg-gradient-to-r from-purple-700 to-blue-600 text-white font-bold rounded-full shadow-lg hover:from-purple-800 hover:to-blue-700 transition-all"
           >
-            <Link to={"/login"}>Register</Link>
+            Register
           </button>
         </form>
-        <p className="mt-4 text-sm text-center text-gray-700">
+        <p className="mt-6 text-center text-gray-600 text-sm">
           Already have an account?{" "}
-          <Link to="/login" className="text-blue-500 font-semibold underline">
+          <Link to="/login" className="text-blue-600 font-semibold underline">
             Login
           </Link>
         </p>

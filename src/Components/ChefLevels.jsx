@@ -4,7 +4,7 @@ import { GiChefToque, GiCook, GiCookingPot } from "react-icons/gi";
 
 const ChefLevels = () => {
   return (
-    <section className="py-16 px-6 bg-white">
+    <section className="py-16 px-4">
       <div className="max-w-6xl mx-auto">
         <Fade triggerOnce direction="up">
           <div className="text-center gap-2 justify-center flex items-center text-blue-600 w-full mb-12 text-3xl font-bold">

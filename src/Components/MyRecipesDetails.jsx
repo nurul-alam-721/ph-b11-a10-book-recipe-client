@@ -1,6 +1,6 @@
 import React, { use } from "react";
 import { Link, useLoaderData, useNavigate } from "react-router-dom";
-import { FaThumbsUp, FaClock, FaUtensils } from "react-icons/fa";
+import { FaClock, FaUtensils } from "react-icons/fa";
 import { BiEdit } from "react-icons/bi";
 import { MdDeleteForever } from "react-icons/md";
 import { Fade, Slide } from "react-awesome-reveal";
@@ -19,7 +19,6 @@ const MyRecipesDetails = () => {
     cuisineType,
     categories,
     preparationTimeMinutes,
-    likeCount,
     ingredients,
     instructions,
   } = recipe;
@@ -79,10 +78,6 @@ const MyRecipesDetails = () => {
                     <FaClock className="w-4 h-4" />
                     <span className="text-sm font-medium">{preparationTimeMinutes} min</span>
                   </div>
-                  <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
-                    <FaThumbsUp className="w-4 h-4" />
-                    <span className="text-sm font-medium">{likeCount} likes</span>
-                  </div>
                 </div>
               </div>
             </Slide>
@@ -139,7 +134,7 @@ const MyRecipesDetails = () => {
                     </h3>
                   </div>
                   
-                  <div className="space-y-3 max-h-80 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-blue-500 scrollbar-track-blue-100">
+                  <div className="space-y-3 max-h-80 overflow-y-auto pr-2">
                     {ingredients?.map((item, idx) => (
                       <Fade key={idx} triggerOnce direction="up" delay={700 + idx * 50}>
                         <div className="flex items-center gap-3 p-3 bg-white/70 rounded-lg hover:bg-white/90 transition duration-300 border border-blue-200/30">
@@ -163,7 +158,7 @@ const MyRecipesDetails = () => {
                     </h3>
                   </div>
                   
-                  <div className="space-y-4 max-h-80 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-purple-500 scrollbar-track-purple-100">
+                  <div className="space-y-4 max-h-80 overflow-y-auto pr-2">
                     {instructions?.map((step, idx) => (
                       <Fade key={idx} triggerOnce direction="up" delay={800 + idx * 100}>
                         <div className="flex gap-4 p-4 bg-white/70 rounded-lg hover:bg-white/90 transition duration-300 border border-purple-200/30">

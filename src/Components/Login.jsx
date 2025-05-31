@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../Provider/AuthProvider";
 import Swal from "sweetalert2";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { FcGoogle } from "react-icons/fc";
 
 const Login = () => {
   const { loginUser, googleSignIn, setUser } = useContext(AuthContext);
@@ -19,7 +20,6 @@ const Login = () => {
 
     loginUser(email, password)
       .then((result) => {
-        console.log(result.user);
         setUser(result.user);
         Swal.fire("Success", "Logged in!", "success");
         navigate(from, { replace: true });
@@ -36,7 +36,6 @@ const Login = () => {
   const handleGoogleLogin = () => {
     googleSignIn()
       .then((result) => {
-        console.log(result.user);
         setUser(result.user);
         Swal.fire("Success", "Logged in with Google!", "success");
         navigate(from, { replace: true });
@@ -51,61 +50,67 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="card w-full max-w-sm shadow-2xl bg-blue-100 p-6">
-        <h2 className="text-2xl font-bold text-center mb-6 text-blue-500">
+    <div className="min-h-screen flex items-center justify-center py-8 font-inter px-4">
+      <div className="card w-full max-w-md shadow-2xl bg-white p-8 rounded-3xl">
+        <h2 className="text-3xl font-extrabold text-center mb-8 text-blue-600">
           Login to Your Account
         </h2>
-        <form onSubmit={handleLoginUser} className="space-y-4 text-black">
-          <div>
-            <label className="label">Email</label>
+        <form onSubmit={handleLoginUser} className="space-y-6 text-gray-800">
+          <input
+            name="email"
+            type="email"
+            required
+            placeholder="Your email"
+            autoComplete="email"
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+          />
+          <div className="relative">
             <input
-              type="email"
-              name="email"
-              className="input input-bordered w-full bg-white rounded-full"
-              placeholder="Enter your email"
+              type={showPassword ? "text" : "password"}
+              name="password"
               required
+              placeholder="Input Your Password"
+              autoComplete="current-password"
+              className="input input-bordered w-full pr-10 bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute top-3 right-5 text-gray-500 hover:text-gray-700 transition-colors"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? (
+                <AiOutlineEyeInvisible size={20} />
+              ) : (
+                <AiOutlineEye size={20} />
+              )}
+            </button>
           </div>
-          <div>
-            <label className="label">Password</label>
-            <div className="relative">
-              <input
-                type={showPassword ? "text" : "password"}
-                name="password"
-                className="input input-bordered w-full pr-10 bg-white rounded-full"
-                placeholder="Enter your password"
-                required
-              />
-              <p className="text-xs text-center underline mt-2 text-blue-400 font-semibold">
-                <Link to="/forgot-password">Forgot Your Password?</Link>
-              </p>
-              <span
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute top-3 right-5 text-xl cursor-pointer"
-              >
-                {showPassword ? (
-                  <AiOutlineEyeInvisible size={15} />
-                ) : (
-                  <AiOutlineEye size={15} />
-                )}
-              </span>
-            </div>
-          </div>
-          <button type="submit" className="btn bg-purple-900 text-white rounded-full w-full mt-2">
+          <p className="mt-2 text-xs text-blue-600 font-semibold text-right underline hover:text-blue-800 transition-colors cursor-pointer">
+            <Link to="/forgot-password">Forgot Your Password?</Link>
+          </p>
+          <button
+            type="submit"
+            className="w-full py-3 px-6 bg-gradient-to-r from-purple-700 to-blue-600 text-white font-bold rounded-full shadow-lg hover:from-purple-800 hover:to-blue-700 transition-all"
+          >
             Login
           </button>
         </form>
-        <div className="divider text-gray-500 before:bg-gray-300 after:bg-gray-300">OR</div>
+        <div className="divider text-gray-500 font-semibold my-6">OR</div>
         <button
           onClick={handleGoogleLogin}
-          className="btn bg-gray-300 text-black border-[#e5e5e5] rounded-full w-full"
+          className="w-full py-3 px-6 bg-white border border-gray-300 rounded-full shadow-md flex items-center justify-center gap-3 text-gray-800 font-semibold hover:bg-gray-100 transition-all"
+          aria-label="Login with Google"
         >
-          Login with Google
+          <FcGoogle size={24} />
+          <span>Login with Google</span>
         </button>
-        <p className="mt-4 text-sm text-center text-gray-600">
+        <p className="mt-8 text-center text-gray-600 text-sm">
           Don’t have an account?{" "}
-          <Link to="/register" className="text-blue-500 font-semibold underline">
+          <Link
+            to="/register"
+            className="text-blue-600 font-semibold underline hover:text-blue-800 transition-colors"
+          >
             Register
           </Link>
         </p>

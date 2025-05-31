@@ -19,14 +19,7 @@ import RecipeDetails from "./Components/RecipeDetails.jsx";
 import TopRecipes from "./Components/TopRecipes.jsx";
 import MyRecipesDetails from "./Components/MyRecipesDetails.jsx";
 import UpdateRecipe from "./Components/UpdateRecipe.jsx";
-
-// Safe JSON loader helper
-const safeJson = async (res, errorMessage) => {
-  if (!res.ok) {
-    throw new Error(errorMessage);
-  }
-  return res.json();
-};
+import Error from "./Pages/Error.jsx";
 
 const router = createBrowserRouter([
   {
@@ -35,7 +28,10 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader: ()=> fetch("http://localhost:5000/recipes/top").then(res=>res.json()),
+        loader: () =>
+          fetch("http://localhost:5000/recipes/top").then((res) =>
+            res.json()
+          ),
         element: <Home />,
       },
       {
@@ -52,13 +48,13 @@ const router = createBrowserRouter([
       },
       {
         path: "top-recipes",
-       Component: TopRecipes
+        element: <TopRecipes />,
       },
       {
         path: "all-recipes",
         loader: () =>
           fetch("http://localhost:5000/recipes").then((res) =>
-            safeJson(res, "Failed to load all recipes")
+            res.json()
           ),
         element: <AllRecipes />,
       },
@@ -127,6 +123,10 @@ const router = createBrowserRouter([
         ),
       },
     ],
+  },
+  {
+    path: "/*",
+    element: <Error />,
   },
 ]);
 
