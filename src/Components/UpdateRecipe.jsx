@@ -41,81 +41,91 @@ const UpdateRecipe = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-8 bg-white shadow-2xl rounded-2xl mt-8">
-      <h2 className="text-3xl font-bold mb-6 text-center text-blue-600">
-        Update Recipe
-      </h2>
-      <form onSubmit={handleUpdate} className="flex flex-col gap-6">
-        <input
-          name="title"
-          defaultValue={recipe.title}
-          required
-          placeholder="Title"
-          className="input input-bordered w-full"
-        />
-        <input
-          name="image"
-          defaultValue={recipe.image}
-          required
-          placeholder="Image URL"
-          className="input input-bordered w-full"
-        />
-        <textarea
-          name="ingredients"
-          defaultValue={recipe.ingredients.join(", ")}
-          required
-          placeholder="Ingredients (comma-separated)"
-          className="textarea textarea-bordered w-full"
-        />
-        <textarea
-          name="instructions"
-          defaultValue={recipe.instructions.join(". ")}
-          required
-          placeholder="Instructions (period-separated)"
-          className="textarea textarea-bordered w-full"
-        />
-        <select
-          name="cuisineType"
-          required
-          className="select select-bordered w-full"
-          defaultValue={recipe.cuisineType}
-        >
-          <option disabled>Select cuisine type</option>
-          <option>Italian</option>
-          <option>Mexican</option>
-          <option>Indian</option>
-          <option>Chinese</option>
-          <option>Others</option>
-        </select>
-        <input
-          name="prepTime"
-          type="number"
-          defaultValue={recipe.preparationTimeMinutes}
-          required
-          placeholder="Preparation Time (minutes)"
-          className="input input-bordered w-full"
-        />
-        <div className="flex flex-wrap gap-4">
-          {["Breakfast", "Lunch", "Dinner", "Dessert", "Vegan"].map((cat) => (
-            <label key={cat} className="label cursor-pointer space-x-2">
-              <input
-                type="checkbox"
-                name="categories"
-                value={cat}
-                defaultChecked={recipe.categories.includes(cat)}
-                className="checkbox checkbox-primary"
-              />
-              <span>{cat}</span>
-            </label>
-          ))}
-        </div>
-        <button
-          type="submit"
-          className="btn bg-blue-500 text-white btn-block rounded-full text-lg"
-        >
+    <div className="min-h-screen flex items-center justify-center py-8 bg-blue-50 font-inter">
+      <title>Recipe Book || Update Recipe</title>
+      <div className="card w-full max-w-2xl shadow-2xl bg-white p-8 rounded-3xl">
+        <h2 className="text-3xl font-extrabold text-center mb-8 text-blue-600">
           Update Recipe
-        </button>
-      </form>
+        </h2>
+        <form onSubmit={handleUpdate} className="space-y-6 text-gray-800">
+          <input
+            name="title"
+            type="text"
+            required
+            placeholder="Recipe Title"
+            defaultValue={recipe.title}
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+          />
+          <input
+            name="image"
+            type="text"
+            required
+            placeholder="Image URL"
+            defaultValue={recipe.image}
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+          />
+          <textarea
+            name="ingredients"
+            required
+            placeholder="Ingredients (comma separated)"
+            defaultValue={recipe.ingredients.join(", ")}
+            className="textarea textarea-bordered w-full bg-gray-100 rounded-2xl py-3 px-5 border border-gray-300 h-24 resize-y"
+          />
+          <textarea
+            name="instructions"
+            required
+            placeholder="Instructions (dot separated)"
+            defaultValue={recipe.instructions.join(". ")}
+            className="textarea textarea-bordered w-full bg-gray-100 rounded-2xl py-3 px-5 border border-gray-300 h-32 resize-y"
+          />
+          <select
+            name="cuisineType"
+            required
+            defaultValue={recipe.cuisineType}
+            className="select select-bordered w-full bg-gray-100 rounded-lg py-2 px-5 border border-gray-300"
+          >
+            <option value="" disabled>
+              Select Cuisine Type
+            </option>
+            <option>Italian</option>
+            <option>Mexican</option>
+            <option>Indian</option>
+            <option>Chinese</option>
+            <option>Others</option>
+          </select>
+          <input
+            name="prepTime"
+            type="number"
+            required
+            placeholder="Preparation Time (minutes)"
+            defaultValue={recipe.preparationTimeMinutes}
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+          />
+          <div>
+            <label className="block text-lg font-medium mb-3">Categories:</label>
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
+              {["Breakfast", "Lunch", "Dinner", "Dessert", "Vegan"].map((cat) => (
+                <label key={cat} className="inline-flex items-center space-x-2">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value={cat}
+                    defaultChecked={recipe.categories.includes(cat)}
+                    className="form-checkbox h-5 w-5 text-blue-600"
+                  />
+                  <span>{cat}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <button
+            type="submit"
+            className="w-full py-3 px-6 bg-gradient-to-r from-purple-700 to-blue-600 text-white font-bold rounded-full shadow-lg hover:from-purple-800 hover:to-blue-700 transition-all"
+          >
+            Update Recipe
+          </button>
+        </form>
+      </div>
     </div>
   );
 };

@@ -21,7 +21,7 @@ const Login = () => {
     loginUser(email, password)
       .then((result) => {
         setUser(result.user);
-        Swal.fire("Success", "Logged in!", "success");
+        Swal.fire("Success", "You Have Successfullly Logged in!", "success");
         navigate(from, { replace: true });
       })
       .catch((error) => {

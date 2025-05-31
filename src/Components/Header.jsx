@@ -8,7 +8,6 @@ import Swal from "sweetalert2";
 const Header = () => {
   const { user, signOutUser } = useContext(AuthContext);
 
-  // Simplified Theme Toggle logic
   const [theme, setTheme] = useState(() =>
     localStorage.getItem("theme") ||
     (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
@@ -59,7 +58,6 @@ const Header = () => {
   return (
     <div className="px-4">
       <div className="navbar shadow-sm mx-auto">
-        {/* Navbar Start */}
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -80,7 +78,6 @@ const Header = () => {
               RecipeBook
             </h1>
           </Link>
-          <p className="text-xs text-gray-600 dark:text-gray-300">{user?.email}</p>
         </div>
 
         {/* Navbar Center */}
@@ -90,7 +87,6 @@ const Header = () => {
 
         {/* Navbar End */}
         <div className="navbar-end flex gap-2 items-center">
-          {/* Theme Toggle Button */}
           <button
             onClick={toggleTheme}
             className="p-2 rounded-full transition-colors duration-300"
