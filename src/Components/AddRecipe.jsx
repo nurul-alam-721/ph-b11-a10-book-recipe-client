@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
-import { AuthContext } from "../Provider/AuthProvider"; // adjust import if needed
+import { AuthContext } from "../Provider/AuthProvider";
 
 const AddRecipe = () => {
   const { user } = useContext(AuthContext);
@@ -18,6 +18,7 @@ const AddRecipe = () => {
       .split(".")
       .map((step) => step.trim())
       .filter(Boolean);
+
     const preparationTimeMinutes = parseInt(data.prepTime, 10) || 0;
 
     const categories = [];
@@ -27,14 +28,14 @@ const AddRecipe = () => {
 
     const newRecipe = {
       title: data.title,
-      image: data.image,
+      image: data.image || "https://via.placeholder.com/150",
       ingredients,
       instructions,
       cuisineType: data.cuisineType,
       preparationTimeMinutes,
       categories,
       likeCount: 0,
-      email: user?.email,
+      email: user?.email || "anonymous@example.com",
     };
 
     try {
@@ -44,32 +45,31 @@ const AddRecipe = () => {
         body: JSON.stringify(newRecipe),
       });
 
-      if (!res.ok) {
-        throw new Error("Failed to add recipe");
+      if (res.ok) {
+        Swal.fire({
+          icon: "success",
+          title: "Recipe Added!",
+          text: "Your recipe has been successfully added!",
+          confirmButtonColor: "#3085d6",
+        });
+        form.reset();
+        navigate("/all-recipes");
+      } else {
+        const errorData = await res.json();
+        throw new Error(errorData.message || "Failed to add recipe.");
       }
-
-      Swal.fire({
-        icon: "success",
-        title: "Recipe Added!",
-        text: "Your recipe has been successfully added!",
-        confirmButtonColor: "#3085d6",
-      });
-
-      form.reset();
-
-      // Redirect to all-recipes to show the new recipe
-      navigate("/all-recipes");
     } catch (error) {
       Swal.fire({
         icon: "error",
         title: "Error",
-        text: error.message || "Something went wrong!",
+        text: error.message,
       });
     }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center py-8 bg-blue-50 font-inter">
+      <title>Recipe Book || Add Recipe</title>
       <div className="card w-full max-w-xl shadow-2xl bg-white p-8 rounded-3xl">
         <h2 className="text-3xl font-extrabold text-center mb-8 text-blue-600">
           Add A New Recipe

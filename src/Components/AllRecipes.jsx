@@ -9,6 +9,7 @@ const AllRecipes = () => {
   
   return (
     <div>
+       <title>Recipe Book || All Recipes</title>
       <Fade triggerOnce direction="up">
         <h2 className="text-3xl text-center font-bold text-blue-500">
           All Recipes

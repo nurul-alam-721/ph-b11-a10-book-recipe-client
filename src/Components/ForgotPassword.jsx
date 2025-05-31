@@ -28,6 +28,7 @@ const ForgotPassword = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center py-8 bg-blue-50 font-inter px-4">
+      <title>Recipe Book || Forgot Password</title>
       <div className="card w-full max-w-xl shadow-2xl bg-white p-8 rounded-3xl">
         <h2 className="text-3xl font-extrabold text-center mb-8 text-blue-600">
           Reset Your Password

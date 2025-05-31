@@ -77,13 +77,9 @@ const Login = () => {
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="absolute top-3 right-5 text-gray-500 hover:text-gray-700 transition-colors"
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-label="Toggle password visibility"
             >
-              {showPassword ? (
-                <AiOutlineEyeInvisible size={20} />
-              ) : (
-                <AiOutlineEye size={20} />
-              )}
+              {showPassword ? <AiOutlineEyeInvisible size={20} /> : <AiOutlineEye size={20} />}
             </button>
           </div>
           <p className="mt-2 text-xs text-blue-600 font-semibold text-right underline hover:text-blue-800 transition-colors cursor-pointer">
@@ -96,15 +92,17 @@ const Login = () => {
             Login
           </button>
         </form>
+
         <div className="divider text-gray-500 font-semibold my-6">OR</div>
+
         <button
           onClick={handleGoogleLogin}
-          className="w-full py-3 px-6 bg-white border border-gray-300 rounded-full shadow-md flex items-center justify-center gap-3 text-gray-800 font-semibold hover:bg-gray-100 transition-all"
-          aria-label="Login with Google"
+          className="w-full py-3 px-6 bg-white border border-gray-300 rounded-full shadow-md text-gray-800 font-semibold hover:bg-gray-100 transition-all flex items-center justify-center gap-3"
         >
-          <FcGoogle size={24} />
+          <FcGoogle size={22} />
           <span>Login with Google</span>
         </button>
+
         <p className="mt-8 text-center text-gray-600 text-sm">
           Don’t have an account?{" "}
           <Link

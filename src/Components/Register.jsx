@@ -23,6 +23,16 @@ const Register = () => {
       return;
     }
 
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
+    if (!passwordRegex.test(password)) {
+      Swal.fire({
+        icon: "warning",
+        title: "Invalid Password",
+        text: "Password must include at least 1 uppercase, 1 lowercase, 1 digit and be 6+ characters.",
+      });
+      return;
+    }
+
     createUser(email, password)
       .then((result) => {
         const user = result.user;
@@ -77,7 +87,7 @@ const Register = () => {
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="absolute top-3 right-5 text-gray-500 hover:text-gray-700 transition-colors"
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-label="Toggle password visibility"
             >
               {showPassword ? <AiOutlineEyeInvisible size={20} /> : <AiOutlineEye size={20} />}
             </button>
@@ -108,7 +118,7 @@ const Register = () => {
         </form>
         <p className="mt-6 text-center text-gray-600 text-sm">
           Already have an account?{" "}
-          <Link to="/login" className="text-blue-600 font-semibold underline">
+          <Link to="/login" className="text-blue-600 font-semibold underline hover:text-blue-800 transition-colors">
             Login
           </Link>
         </p>

@@ -5,6 +5,7 @@ const MyRecipe = ({recipe}) => {
   const { _id, image, title, cuisineType, likeCount, preparationTimeMinutes } = recipe;
   return (
     <div key={_id} className="bg-white shadow-lg rounded-xl overflow-hidden">
+      <title>Recipe Book || My Recipe</title>
       <img src={image} alt={title} className="w-full h-48 object-cover" />
       <div className="p-4">
         <h2 className="text-lg font-bold mb-1">{title}</h2>
