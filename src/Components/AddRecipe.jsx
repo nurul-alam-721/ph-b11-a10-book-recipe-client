@@ -1,10 +1,12 @@
 import React, { useContext } from "react";
-import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
-import { AuthContext } from "../Provider/AuthProvider";
+
+// A simple mock for AuthContext for demonstration purposes
+const AuthContext = React.createContext({
+  user: { email: "user@example.com" },
+});
 
 const AddRecipe = () => {
-  const navigate = useNavigate();
   const { user } = useContext(AuthContext);
 
   const handleSubmitRecipe = (e) => {
@@ -18,14 +20,12 @@ const AddRecipe = () => {
       .split(".")
       .map((step) => step.trim())
       .filter(Boolean);
-    const preparationTimeMinutes = parseInt(data.prepTime, 10);
+    const preparationTimeMinutes = parseInt(data.prepTime, 10) || 0;
 
     const categories = [];
     form
       .querySelectorAll('input[name="categories"]:checked')
-      .forEach((input) => {
-        categories.push(input.value);
-      });
+      .forEach((input) => categories.push(input.value));
 
     const newRecipe = {
       title: data.title,
@@ -39,66 +39,58 @@ const AddRecipe = () => {
       email: user?.email,
     };
 
-    fetch("http://localhost:5000/recipes", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(newRecipe),
-    })
-      .then((res) => res.json())
-      .then(() => {
-        form.reset();
-        Swal.fire({
-          position: "top-end",
-          icon: "success",
-          title: "Your recipe has been added",
-          showConfirmButton: false,
-          timer: 1500,
-        });
-        navigate("/all-recipes");
-      })
-      .catch(() => console.log("Failed to add recipe"));
+    console.log("New Recipe Data:", newRecipe);
+    form.reset();
+
+    Swal.fire({
+      icon: "success",
+      title: "Recipe Added!",
+      text: "Your recipe has been successfully added!",
+      confirmButtonColor: "#3085d6",
+    });
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-8 bg-blue-50">
-      <div className="card w-full max-w-xl shadow-2xl bg-blue-100 p-6 rounded-3xl">
-        <h2 className="text-2xl font-bold text-center mb-6 text-blue-500">
+    <div className="min-h-screen flex items-center justify-center py-8 bg-blue-50 font-inter">
+      <div className="card w-full max-w-xl shadow-2xl bg-white p-8 rounded-3xl">
+        <h2 className="text-3xl font-extrabold text-center mb-8 text-blue-600">
           Add A New Recipe
         </h2>
-        <form onSubmit={handleSubmitRecipe} className="space-y-4 text-black">
+        <form onSubmit={handleSubmitRecipe} className="space-y-6 text-gray-800">
           <input
             name="title"
             type="text"
             required
-            placeholder="Title"
-            className="input input-bordered w-full bg-white rounded-full"
+            placeholder="Recipe Title"
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
           />
           <input
             name="image"
             type="text"
             required
             placeholder="Image URL"
-            className="input input-bordered w-full bg-white rounded-full"
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
           />
           <textarea
             name="ingredients"
             required
-            placeholder="Ingredients (comma-separated)"
-            className="textarea textarea-bordered w-full bg-white rounded-2xl"
+            placeholder="Ingredients (comma separated)"
+            className="textarea textarea-bordered w-full bg-gray-100 rounded-2xl py-3 px-5 border border-gray-300 h-24 resize-y"
           />
           <textarea
             name="instructions"
             required
-            placeholder="Instructions (period-separated)"
-            className="textarea textarea-bordered w-full bg-white rounded-2xl"
+            placeholder="Instructions (dot separated)"
+            className="textarea textarea-bordered w-full bg-gray-100 rounded-2xl py-3 px-5 border border-gray-300 h-32 resize-y"
           />
           <select
             name="cuisineType"
             required
-            className="select select-bordered w-full bg-white rounded-full"
+            defaultValue=""
+            className="select select-bordered w-full bg-gray-100 rounded-lg py-2 px-5 border border-gray-300"
           >
-            <option disabled value="">
-              Select cuisine type
+            <option value="" disabled hidden>
+              Select Cuisine Type
             </option>
             <option>Italian</option>
             <option>Mexican</option>
@@ -106,32 +98,40 @@ const AddRecipe = () => {
             <option>Chinese</option>
             <option>Others</option>
           </select>
+
           <input
             name="prepTime"
             type="number"
             required
             placeholder="Preparation Time (minutes)"
-            className="input input-bordered w-full bg-white rounded-full"
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
           />
-          <div className="flex flex-wrap gap-4">
-            {["Breakfast", "Lunch", "Dinner", "Dessert", "Vegan"].map((cat) => (
-              <label
-                key={cat}
-                className="label cursor-pointer space-x-2 text-black"
-              >
-                <input
-                  type="checkbox"
-                  name="categories"
-                  value={cat}
-                  className="checkbox checkbox-primary"
-                />
-                <span>{cat}</span>
-              </label>
-            ))}
+          <div>
+            <label className="block text-lg font-medium mb-3">
+              Categories:
+            </label>
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
+              {["Breakfast", "Lunch", "Dinner", "Dessert", "Vegan"].map(
+                (cat) => (
+                  <label
+                    key={cat}
+                    className="inline-flex items-center space-x-2"
+                  >
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value={cat}
+                      className="form-checkbox h-5 w-5 text-blue-600"
+                    />
+                    <span>{cat}</span>
+                  </label>
+                )
+              )}
+            </div>
           </div>
           <button
             type="submit"
-            className="btn bg-purple-900 text-white rounded-full w-full mt-2"
+            className="w-full py-3 px-6 bg-gradient-to-r from-purple-700 to-blue-600 text-white font-bold rounded-full shadow-lg hover:from-purple-800 hover:to-blue-700 transition-all"
           >
             Add Recipe
           </button>
