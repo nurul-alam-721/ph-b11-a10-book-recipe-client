@@ -4,12 +4,14 @@ import Banner from '../Components/Banner';
 import TopRecipes from '../Components/TopRecipes';
 import TipsHacks from '../Components/TipsHacks';
 import ChefLevels from '../Components/ChefLevels';
+import { useLoaderData } from 'react-router';
 
 const Home = () => {
+    const topRecipes = useLoaderData();
     return (
         <div>
            <Banner></Banner>
-           <TopRecipes></TopRecipes>
+           <TopRecipes topRecipes={topRecipes}></TopRecipes>
            <ChefLevels></ChefLevels>
            <TipsHacks></TipsHacks>
         </div>

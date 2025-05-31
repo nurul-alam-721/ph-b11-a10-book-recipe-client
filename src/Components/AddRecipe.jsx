@@ -1,15 +1,13 @@
 import React, { useContext } from "react";
 import Swal from "sweetalert2";
-
-// A simple mock for AuthContext for demonstration purposes
-const AuthContext = React.createContext({
-  user: { email: "user@example.com" },
-});
+import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../Provider/AuthProvider"; // adjust import if needed
 
 const AddRecipe = () => {
   const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
 
-  const handleSubmitRecipe = (e) => {
+  const handleSubmitRecipe = async (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
@@ -23,9 +21,9 @@ const AddRecipe = () => {
     const preparationTimeMinutes = parseInt(data.prepTime, 10) || 0;
 
     const categories = [];
-    form
-      .querySelectorAll('input[name="categories"]:checked')
-      .forEach((input) => categories.push(input.value));
+    form.querySelectorAll('input[name="categories"]:checked').forEach((input) => {
+      categories.push(input.value);
+    });
 
     const newRecipe = {
       title: data.title,
@@ -39,15 +37,35 @@ const AddRecipe = () => {
       email: user?.email,
     };
 
-    console.log("New Recipe Data:", newRecipe);
-    form.reset();
+    try {
+      const res = await fetch("http://localhost:5000/recipes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newRecipe),
+      });
 
-    Swal.fire({
-      icon: "success",
-      title: "Recipe Added!",
-      text: "Your recipe has been successfully added!",
-      confirmButtonColor: "#3085d6",
-    });
+      if (!res.ok) {
+        throw new Error("Failed to add recipe");
+      }
+
+      Swal.fire({
+        icon: "success",
+        title: "Recipe Added!",
+        text: "Your recipe has been successfully added!",
+        confirmButtonColor: "#3085d6",
+      });
+
+      form.reset();
+
+      // Redirect to all-recipes to show the new recipe
+      navigate("/all-recipes");
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: error.message || "Something went wrong!",
+      });
+    }
   };
 
   return (
@@ -106,29 +124,24 @@ const AddRecipe = () => {
             placeholder="Preparation Time (minutes)"
             className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
           />
+
           <div>
-            <label className="block text-lg font-medium mb-3">
-              Categories:
-            </label>
+            <label className="block text-lg font-medium mb-3">Categories:</label>
             <div className="flex flex-wrap gap-x-6 gap-y-3">
-              {["Breakfast", "Lunch", "Dinner", "Dessert", "Vegan"].map(
-                (cat) => (
-                  <label
-                    key={cat}
-                    className="inline-flex items-center space-x-2"
-                  >
-                    <input
-                      type="checkbox"
-                      name="categories"
-                      value={cat}
-                      className="form-checkbox h-5 w-5 text-blue-600"
-                    />
-                    <span>{cat}</span>
-                  </label>
-                )
-              )}
+              {["Breakfast", "Lunch", "Dinner", "Dessert", "Vegan"].map((cat) => (
+                <label key={cat} className="inline-flex items-center space-x-2">
+                  <input
+                    type="checkbox"
+                    name="categories"
+                    value={cat}
+                    className="form-checkbox h-5 w-5 text-blue-600"
+                  />
+                  <span>{cat}</span>
+                </label>
+              ))}
             </div>
           </div>
+
           <button
             type="submit"
             className="w-full py-3 px-6 bg-gradient-to-r from-purple-700 to-blue-600 text-white font-bold rounded-full shadow-lg hover:from-purple-800 hover:to-blue-700 transition-all"

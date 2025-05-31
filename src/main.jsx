@@ -35,6 +35,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
+        loader: ()=> fetch("http://localhost:5000/recipes/top").then(res=>res.json()),
         element: <Home />,
       },
       {
@@ -51,7 +52,7 @@ const router = createBrowserRouter([
       },
       {
         path: "top-recipes",
-        element: <TopRecipes />,
+       Component: TopRecipes
       },
       {
         path: "all-recipes",
