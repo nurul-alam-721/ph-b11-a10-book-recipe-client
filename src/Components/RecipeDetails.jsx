@@ -38,7 +38,7 @@ const RecipeDetails = () => {
     setCountLike(updatedLikeCount);
 
     try {
-      await fetch(`http://localhost:5000/recipes/${_id}/likeCount`, {
+      await fetch(`https://recipe-book-server-navy.vercel.app/recipes/${_id}/likeCount`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ likeCount: updatedLikeCount }),
@@ -59,7 +59,7 @@ const RecipeDetails = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:5000/recipes/${_id}/${user.email}`, {
+        fetch(`https://recipe-book-server-navy.vercel.app/recipes/${_id}/${user.email}`, {
           method: "DELETE",
         })
           .then((res) => {

@@ -2,7 +2,7 @@ import React, { useContext, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import Swal from "sweetalert2";
 import { updateProfile } from "firebase/auth";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 const UpdateProfile = () => {
   const { user, setUser } = useContext(AuthContext);
@@ -34,45 +34,44 @@ const UpdateProfile = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="card w-full max-w-sm shadow-2xl bg-blue-100 p-6 my-8">
-        <h2 className="text-2xl font-bold text-center mb-6 text-blue-500">
+    <div className="min-h-screen flex items-center justify-center py-8 font-inter px-4 bg-blue-50">
+      <div className="card w-full max-w-md shadow-2xl bg-white p-8 rounded-3xl">
+        <h2 className="text-3xl font-extrabold text-center mb-8 text-blue-600">
           Update Your Profile
         </h2>
-        <form onSubmit={handleUpdate} className="space-y-4 text-black">
-          <div>
-            <label className="label">Name</label>
-            <input
-              type="text"
-              name="name"
-              defaultValue={user?.displayName || ""}
-              className="input input-bordered w-full bg-white rounded-full"
-              placeholder="Your full name"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="label">Photo URL</label>
-            <input
-              type="text"
-              name="photo"
-              defaultValue={user?.photoURL || ""}
-              className="input input-bordered w-full bg-white rounded-full"
-              placeholder="Profile Image Link"
-              required
-            />
-          </div>
-
+        <form onSubmit={handleUpdate} className="space-y-6 text-gray-800">
+          <input
+            type="text"
+            name="name"
+            required
+            placeholder="Your full name"
+            defaultValue={user?.displayName || ""}
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+          />
+          <input
+            type="text"
+            name="photo"
+            required
+            placeholder="Profile Image Link"
+            defaultValue={user?.photoURL || ""}
+            className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+          />
           <button
             type="submit"
-            className="btn bg-purple-900 text-white rounded-full w-full mt-2"
             disabled={loading}
+            className="w-full py-3 px-6 bg-gradient-to-r from-purple-700 to-blue-600 text-white font-bold rounded-full shadow-lg hover:from-purple-800 hover:to-blue-700 transition-all"
           >
             {loading ? "Updating..." : "Update Profile"}
           </button>
         </form>
-        <button className="btn btn-outline text-black hover:bg-blue-300 mt-3 rounded-full"><Link to={'/profile'}>Back to Profile</Link></button>
+        <div className="mt-6 text-center">
+          <Link
+            to="/profile"
+            className="inline-block px-6 py-3 border border-blue-600 text-blue-600 font-semibold rounded-full hover:bg-blue-100 transition-colors"
+          >
+            Back to Profile
+          </Link>
+        </div>
       </div>
     </div>
   );

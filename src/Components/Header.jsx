@@ -61,7 +61,7 @@ const Header = () => {
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-800 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" />
               </svg>
             </div>
@@ -74,7 +74,7 @@ const Header = () => {
           </div>
           <Link to="/" className="flex items-center space-x-2 group">
             <img src="https://i.ibb.co/3ZQ9FDM/recipe-book.png" alt="Logo" className="w-10 h-10 rounded-full" />
-            <h1 className="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 text-transparent bg-clip-text group-hover:from-purple-700 group-hover:to-cyan-600 transition">
+            <h1 className="text-2xl font-extrabold tracking-tight hidden md:flex bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-500 text-transparent bg-clip-text group-hover:from-purple-700 group-hover:to-cyan-600 transition">
               RecipeBook
             </h1>
           </Link>

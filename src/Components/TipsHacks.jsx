@@ -13,12 +13,12 @@ export default function TipsHacks() {
     <section className="py-12 px-6 text-gray-800">
       <div className="max-w-6xl mx-auto">
         <Fade triggerOnce direction="up">
-          <div className="text-center gap-2 justify-center flex items-center text-blue-600 w-full mb-12 text-3xl font-bold">
+          <div className="text-center gap-2 justify-center flex items-center text-blue-500 w-full mb-12 text-3xl font-bold">
             👨‍🍳 Smart Kitchen Hacks
           </div>
         </Fade>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           <Fade triggerOnce direction="up" cascade>
             <div className="bg-pink-200 rounded-2xl shadow-lg p-6 text-center hover:shadow-2xl transition duration-300">
               <GiCookingPot className="text-7xl mx-auto text-pink-600" />

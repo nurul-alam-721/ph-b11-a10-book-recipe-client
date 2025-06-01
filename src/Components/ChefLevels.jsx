@@ -7,13 +7,13 @@ const ChefLevels = () => {
     <section className="py-16 px-4">
       <div className="max-w-6xl mx-auto">
         <Fade triggerOnce direction="up">
-          <div className="text-center gap-2 justify-center flex items-center text-blue-600 w-full mb-12 text-3xl font-bold">
+          <div className="text-center gap-2 justify-center flex items-center text-blue-500 w-full mb-12 text-3xl font-bold">
             <CgSearch /> Find Your Cooking Level
           </div>
         </Fade>
 
         <div className="grid md:grid-cols-3 gap-8 text-white text-center">
-          {/* Starter */}
+        
           <Fade triggerOnce direction="left">
             <div className="bg-green-400 p-8 rounded-2xl shadow-xl hover:scale-105 transition">
               <GiCook className="text-7xl mx-auto mb-4 text-rose-600" />
@@ -35,7 +35,7 @@ const ChefLevels = () => {
             </div>
           </Fade>
 
-          {/* Senior */}
+         
           <Fade triggerOnce direction="right">
             <div className="bg-red-400 p-8 rounded-2xl shadow-xl hover:scale-105 transition">
               <GiChefToque className="text-7xl mx-auto mb-4 text-blue-700" />

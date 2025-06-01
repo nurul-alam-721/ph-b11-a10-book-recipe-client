@@ -1,202 +1,115 @@
-import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Play, Pause } from 'lucide-react';
-
-const slides = [
-  {
-    image: 'https://i.ibb.co/MHCqDL5/egg-fried-nodles.jpg',
-    title: 'Egg Fried Noodles',
-    subtitle: 'Quick, tasty, and packed with flavor for your busy day.',
-    gradient: 'from-slate-900 via-gray-800 to-slate-700',
-    accent: 'from-amber-500 to-orange-600'
-  },
-  {
-    image: 'https://i.ibb.co/j9z8764d/Veggie-Burrito.jpg',
-    title: 'Veggie Burrito',
-    subtitle: 'A wholesome, plant-based meal full of vibrant veggies.',
-    gradient: 'from-slate-900 via-gray-800 to-slate-700',
-    accent: 'from-emerald-500 to-green-600'
-  },
-  {
-    image: 'https://i.ibb.co/yn8Mjhsp/images-9.jpg',
-    title: 'Spicy Stir-Fry',
-    subtitle: 'Satisfy your cravings with bold and sizzling flavors.',
-    gradient: 'from-slate-900 via-gray-800 to-slate-700',
-    accent: 'from-red-500 to-rose-600'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=800',
-    title: 'Margherita Pizza',
-    subtitle: 'Classic Italian flavors with fresh basil and mozzarella.',
-    gradient: 'from-slate-900 via-gray-800 to-slate-700',
-    accent: 'from-yellow-500 to-orange-600'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800',
-    title: 'Fresh Salad Bowl',
-    subtitle: 'Crisp greens and colorful vegetables for a healthy choice.',
-    gradient: 'from-slate-900 via-gray-800 to-slate-700',
-    accent: 'from-lime-500 to-green-600'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1563379091339-03246963d51b?w=800',
-    title: 'Gourmet Burger',
-    subtitle: 'Juicy beef patty with premium toppings and artisan bun.',
-    gradient: 'from-slate-900 via-gray-800 to-slate-700',
-    accent: 'from-amber-500 to-red-600'
-  }
-];
+import React, { useState, useEffect } from "react";
+import { BiLeftArrow, BiRightArrow } from "react-icons/bi";
+import { Link } from "react-router";
 
 const Banner = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [progress, setProgress] = useState(0);
+
+  const slides = [
+    {
+      image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=1920&q=80",
+      title: "Dragon Fruit Tart",
+      subtitle: "Exotic pitaya mousse with crystallized violet petals",
+    },
+    {
+      image: "https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=1920&q=80",
+      title: "Galaxy Foam Sphere",
+      subtitle: "Molecular gastronomy with edible glitter and nitrogen bubbles",
+    },
+    {
+      image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1920&q=80",
+      title: "Levitating Sushi",
+      subtitle: "Suspended tuna with magnetic bamboo and levitating wasabi",
+    },
+    {
+      image: "https://images.unsplash.com/photo-1574484284002-952d92456975?w=1920&q=80",
+      title: "Crystal Ice Caviar",
+      subtitle: "Frozen spheres that burst with flavor on your tongue",
+    },
+  ];
+
+  const slideCount = slides.length;
 
   useEffect(() => {
-    let interval;
-    if (isPlaying) {
-      interval = setInterval(() => {
-        setProgress((prev) => {
-          if (prev >= 100) {
-            setCurrentSlide((current) => (current + 1) % slides.length);
-            return 0;
-          }
-          return prev + 1;
-        });
-      }, 50); // 5 second interval (100 * 50ms = 5000ms)
-    }
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slideCount);
+    }, 4000);
     return () => clearInterval(interval);
-  }, [isPlaying]);
+  }, [slideCount]);
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
-    setProgress(0);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-    setProgress(0);
-  };
-
-  const goToSlide = (index) => {
-    setCurrentSlide(index);
-    setProgress(0);
-  };
-
-  const togglePlay = () => {
-    setIsPlaying(!isPlaying);
-  };
-
-  const current = slides[currentSlide];
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slideCount) % slideCount);
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slideCount);
 
   return (
-    <div className="relative w-full h-[600px] overflow-hidden bg-gray-900 shadow-2xl">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <img 
-          src={current.image} 
-          className="w-full h-full object-cover transition-all duration-1000 ease-out"
-          alt={current.title}
-        />
-        {/* Professional Dark Overlay */}
-        <div className={`absolute inset-0 bg-gradient-to-r ${current.gradient} opacity-85`} />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 h-full flex items-center">
-        <div className="container mx-auto px-8 lg:px-16">
-          <div className="max-w-4xl">
-            {/* Slide Counter */}
-            <div className="flex items-center gap-3 mb-6">
-              <div className={`w-12 h-0.5 bg-gradient-to-r ${current.accent}`} />
-              <span className="text-white/80 text-sm font-medium tracking-wider">
-                {String(currentSlide + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
-              </span>
+    <section className="relative w-full h-[500px] md:h-[600px] overflow-hidden bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+     
+      <div
+        className="flex h-full transition-transform duration-1000 ease-in-out"
+        style={{ width: `${slideCount * 100}%`, transform: `translateX(-${currentSlide * 100}vw)` }}
+      >
+        {slides.map(({ image, title, subtitle }, idx) => (
+          <div key={idx} className="relative w-[100vw] flex-shrink-0 h-full">
+            <img
+              src={image}
+              alt={title}
+              className="absolute inset-0 w-full h-full object-cover object-center filter brightness-75"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-700/40 via-rose-600/25 to-emerald-600/40 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-indigo-900/60 pointer-events-none" />
+            <div className="relative z-10 flex flex-col justify-center h-full max-w-6xl mx-auto px-6 md:px-12">
+              <h1 className="text-4xl md:text-6xl xl:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-emerald-300 drop-shadow-lg mb-4 leading-tight">
+                {title}
+              </h1>
+              <p className="text-lg md:text-xl text-white max-w-3xl font-light mb-8 drop-shadow-md">
+                {subtitle}
+              </p>
+              <button
+                type="button"
+                className="inline-block bg-gradient-to-r from-red-500 via-purple-500 to-blue-500 text-white font-semibold w-fit py-3 px-8 rounded-full shadow-lg transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-2xl focus:outline-none "
+                aria-label={`Explore more about ${title}`}
+              >
+               <Link to="/all-recipes"> Explore More</Link>
+              </button>
             </div>
-
-            {/* Title */}
-            <h1 className="text-6xl lg:text-8xl font-bold text-white mb-6 leading-tight">
-              {current.title.split(' ').map((word, index) => (
-                <span key={index} className="inline-block mr-4">
-                  {word}
-                </span>
-              ))}
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-xl lg:text-2xl text-gray-300 mb-8 max-w-2xl font-light leading-relaxed">
-              {current.subtitle}
-            </p>
-
-            {/* CTA Button */}
-            <button className={`bg-gradient-to-r ${current.accent} text-white px-10 py-4 text-lg font-semibold hover:shadow-2xl transform hover:scale-105 transition-all duration-300 tracking-wide`}>
-              Discover More
-            </button>
           </div>
-        </div>
-      </div>
-
-      {/* Navigation Controls */}
-      <div className="absolute left-8 top-1/2 -translate-y-1/2 flex flex-col gap-4">
-        <button 
-          onClick={prevSlide}
-          className="w-12 h-12 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white flex items-center justify-center transition-all duration-300 group"
-        >
-          <ChevronLeft size={20} className="group-hover:-translate-x-0.5 transition-transform" />
-        </button>
-        
-        <button 
-          onClick={togglePlay}
-          className="w-12 h-12 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white flex items-center justify-center transition-all duration-300"
-        >
-          {isPlaying ? <Pause size={18} /> : <Play size={18} />}
-        </button>
-        
-        <button 
-          onClick={nextSlide}
-          className="w-12 h-12 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white flex items-center justify-center transition-all duration-300 group"
-        >
-          <ChevronRight size={20} className="group-hover:translate-x-0.5 transition-transform" />
-        </button>
-      </div>
-
-      {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-8 flex gap-4">
-        {slides.map((slide, index) => (
-          <button
-            key={index}
-            onClick={() => goToSlide(index)}
-            className="group flex flex-col gap-2"
-          >
-            <div className={`w-16 h-0.5 transition-all duration-300 ${
-              index === currentSlide 
-                ? `bg-gradient-to-r ${slide.accent}` 
-                : 'bg-white/30 group-hover:bg-white/50'
-            }`}>
-              {index === currentSlide && (
-                <div 
-                  className={`h-full bg-white transition-all duration-75 ease-linear`}
-                  style={{ width: `${progress}%` }}
-                />
-              )}
-            </div>
-            <span className={`text-xs font-medium transition-colors duration-300 ${
-              index === currentSlide ? 'text-white' : 'text-white/50 group-hover:text-white/75'
-            }`}>
-              {slide.title.split(' ')[0]}
-            </span>
-          </button>
         ))}
       </div>
 
-      {/* Slide Info */}
-      <div className="absolute bottom-8 right-8 text-right">
-        <div className="text-white/60 text-sm font-medium mb-1">FEATURED DISH</div>
-        <div className={`text-2xl font-bold bg-gradient-to-r ${current.accent} bg-clip-text text-transparent`}>
-          {current.title}
-        </div>
+      {/* Navigation Dots */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-4 z-20">
+        {slides.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => setCurrentSlide(idx)}
+            aria-label={`Go to slide ${idx + 1}`}
+            className={`w-5 h-5 rounded-full transition-transform duration-300 ease-in-out ${
+              idx === currentSlide
+                ? "bg-gradient-to-r from-amber-400 to-rose-400 scale-125 shadow-lg"
+                : "bg-white/40 hover:bg-white/70"
+            }`}
+          />
+        ))}
       </div>
-    </div>
+
+    
+      <button
+        onClick={prevSlide}
+        aria-label="Previous Slide"
+        className="absolute left-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-40 p-3 rounded-full transition duration-200 backdrop-blur-sm z-20"
+      >
+       <BiLeftArrow></BiLeftArrow>
+      </button>
+
+      
+      <button
+        onClick={nextSlide}
+        aria-label="Next Slide"
+        className="absolute right-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-40  p-3 rounded-full transition duration-200 backdrop-blur-sm z-20"
+      >
+       <BiRightArrow></BiRightArrow>
+      </button>
+    </section>
   );
 };
 

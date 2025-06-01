@@ -50,13 +50,13 @@ const Profile = () => {
         </div>
 
         <div className="flex flex-col gap-3">
-          <Link to="/update-profile" className="btn border-2  hover:text-black font-semibold rounded-full border-blue-400 px-6 py-2 text-transparent bg-clip-text bg-purple-800 mr-4 w-full">
+          <Link to="/update-profile" className="w-full py-3 px-6 bg-gradient-to-r from-purple-700 to-blue-600 text-white font-bold rounded-full shadow-lg hover:from-purple-800 hover:to-blue-700 transition-all text-center">
             Update Profile
           </Link>
 
           <button
             onClick={handleSignOut}
-            className="btn btn-outline btn-primary hover:bg-blue-300 hover:text-black w-full rounded-full"
+            className="btn btn-primary btn-outline hover:bg-blue-300 hover:text-black w-full rounded-full"
           >
             Sign Out
           </button>

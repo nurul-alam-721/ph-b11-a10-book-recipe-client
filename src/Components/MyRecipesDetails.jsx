@@ -1,5 +1,5 @@
-import React, { use } from "react";
-import { Link, useLoaderData, useNavigate } from "react-router-dom";
+import React, { use, useState } from "react";
+import { useLoaderData, useNavigate } from "react-router-dom";
 import { FaClock, FaUtensils } from "react-icons/fa";
 import { BiEdit } from "react-icons/bi";
 import { MdDeleteForever } from "react-icons/md";
@@ -11,6 +11,7 @@ const MyRecipesDetails = () => {
   const recipe = useLoaderData();
   const { user } = use(AuthContext);
   const navigate = useNavigate();
+  const [showModal, setShowModal] = useState(false);
 
   const {
     _id,
@@ -34,24 +35,49 @@ const MyRecipesDetails = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:5000/recipes/${id}/${user.email}`, {
+        fetch(`https://recipe-book-server-navy.vercel.app/recipes/${id}/${user.email}`, {
           method: "DELETE",
         })
-          .then((res) => {
-            if (!res.ok) throw new Error("Failed to delete");
-            return res.json();
-          })
+          .then((res) => res.json())
           .then((data) => {
             Swal.fire("Deleted!", data.message, "success").then(() => {
               navigate("/my-recipes");
             });
           })
-          .catch((err) => {
-            console.error(err);
+          .catch(() => {
             Swal.fire("Error!", "Something went wrong.", "error");
           });
       }
     });
+  };
+
+  const handleUpdate = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const updatedRecipe = {
+      title: form.title.value,
+      image: form.image.value,
+      ingredients: form.ingredients.value.split(",").map((ingredient) => ingredient.trim()),
+      instructions: form.instructions.value.split(".").map((instruction) => instruction.trim()).filter(Boolean),
+      cuisineType: form.cuisineType.value,
+      preparationTimeMinutes: parseInt(form.prepTime.value),
+      categories: Array.from(form.querySelectorAll('input[name="categories"]:checked')).map(
+        (check) => check.value
+      ),
+    };
+
+    fetch(`https://recipe-book-server-navy.vercel.app/recipes/${_id}/${user.email}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updatedRecipe),
+    })
+      .then((res) => res.json())
+      .then(() => {
+        Swal.fire("Updated!", "Recipe updated successfully", "success");
+        setShowModal(false);
+        navigate("/my-recipes");
+      })
+      .catch(() => alert("Failed to Update Recipe"));
   };
 
   return (
@@ -62,118 +88,150 @@ const MyRecipesDetails = () => {
           <div className="relative">
             <img src={image} alt={title} className="w-full h-96 object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-
             <div className="absolute bottom-6 left-8 right-8">
               <h1 className="text-5xl font-bold text-white mb-2 drop-shadow-lg">{title}</h1>
               <div className="flex flex-wrap gap-4 text-white/90">
                 <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
-                  <FaUtensils className="w-4 h-4" />
-                  <span className="text-sm font-medium">{cuisineType}</span>
+                  <FaUtensils />
+                  <span>{cuisineType}</span>
                 </div>
                 <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
-                  <FaClock className="w-4 h-4" />
-                  <span className="text-sm font-medium">{preparationTimeMinutes} min</span>
+                  <FaClock />
+                  <span>{preparationTimeMinutes} min</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="p-8 space-y-8">
-            <Fade triggerOnce delay={100}>
-              <div className="flex flex-wrap gap-2">
-                {categories?.map((category, idx) => (
-                  <span
-                    key={idx}
-                    className="px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm font-medium rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300"
-                  >
-                    {category}
-                  </span>
-                ))}
-              </div>
-            </Fade>
+          <div className="p-8 space-y-6">
+            <div className="flex flex-wrap gap-2">
+              {categories?.map((cat, idx) => (
+                <span key={idx} className="px-4 py-2 bg-blue-500 text-white rounded-full shadow">
+                  {cat}
+                </span>
+              ))}
+            </div>
 
-            <Fade triggerOnce delay={200}>
-              <div className="flex gap-4">
-                <Link
-                  to={`/update-recipe/${_id}`}
-                  className="group relative overflow-hidden bg-gradient-to-r from-green-500 to-emerald-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300"
-                >
-                  <div className="flex items-center gap-2 relative z-10">
-                    <BiEdit size={20} />
-                    <span>Update Recipe</span>
-                  </div>
-                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-                </Link>
+            <div className="flex gap-4">
+              <button
+                onClick={() => setShowModal(true)}
+                className="bg-green-500 text-white px-5 py-2 rounded-lg flex items-center gap-2 hover:bg-green-600"
+              >
+                <BiEdit />
+                Update Recipe
+              </button>
+              <button
+                onClick={() => handleDeleteRecipe(_id)}
+                className="bg-red-500 text-white px-5 py-2 rounded-lg flex items-center gap-2 hover:bg-red-600"
+              >
+                <MdDeleteForever />
+                Delete
+              </button>
+            </div>
 
-                <button
-                  onClick={() => handleDeleteRecipe(_id)}
-                  className="group relative overflow-hidden bg-gradient-to-r from-red-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300"
-                >
-                  <div className="flex items-center gap-2 relative z-10">
-                    <MdDeleteForever size={20} />
-                    <span>Delete</span>
-                  </div>
-                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-                </button>
-              </div>
-            </Fade>
+            <div>
+              <h2 className="text-xl font-bold text-gray-700 mb-2">Ingredients</h2>
+              <ul className="list-disc list-inside text-gray-600">
+                {ingredients?.map((item, idx) => <li key={idx}>{item}</li>)}
+              </ul>
+            </div>
 
-            <hr className="border-blue-200" />
-
-            <div className="grid lg:grid-cols-2 gap-8">
-              <Fade triggerOnce delay={300}>
-                <div className="group bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl shadow-lg hover:shadow-2xl transform hover:scale-105 transition duration-500 border border-blue-200/50">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center">
-                      <FaUtensils className="text-white text-xl" />
-                    </div>
-                    <h3 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                      Ingredients
-                    </h3>
-                  </div>
-                  <div className="space-y-3">
-                    {ingredients?.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center gap-3 p-3 bg-white/70 rounded-lg hover:bg-white/90 transition duration-300 border border-blue-200/30"
-                      >
-                        <div className="w-2 h-2 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-full flex-shrink-0"></div>
-                        <span className="text-gray-700 font-medium">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Fade>
-
-              <Fade triggerOnce delay={400}>
-                <div className="group bg-gradient-to-br from-purple-50 to-pink-100 p-8 rounded-2xl shadow-lg hover:shadow-2xl transform hover:scale-105 transition duration-500 border border-purple-200/50">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold text-xl">📝</span>
-                    </div>
-                    <h3 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                      Instructions
-                    </h3>
-                  </div>
-                  <div className="space-y-4">
-                    {instructions?.map((step, idx) => (
-                      <div
-                        key={idx}
-                        className="flex gap-4 p-4 bg-white/70 rounded-lg hover:bg-white/90 transition duration-300 border border-purple-200/30"
-                      >
-                        <div className="w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-                          {idx + 1}
-                        </div>
-                        <span className="text-gray-700 font-medium leading-relaxed">{step}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Fade>
+            <div>
+              <h2 className="text-xl font-bold text-gray-700 mb-2">Instructions</h2>
+              <ol className="list-decimal list-inside text-gray-600 space-y-1">
+                {instructions?.map((step, idx) => <li key={idx}>{step}</li>)}
+              </ol>
             </div>
           </div>
         </div>
       </Fade>
+
+     
+      {showModal && (
+        <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50">
+          <div className="card w-full max-w-xl max-h-[95vh] overflow-y-auto shadow-2xl bg-white p-8 rounded-3xl relative">
+            <h2 className="text-3xl font-extrabold text-center mb-8 text-blue-500">
+              Update Recipe
+            </h2>
+            <form onSubmit={handleUpdate} className="space-y-6 text-gray-800 font-inter">
+              <input
+                name="title"
+                type="text"
+                defaultValue={title}
+                required
+                placeholder="Recipe Title"
+                className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+              />
+              <input
+                name="image"
+                type="text"
+                defaultValue={image}
+                required
+                placeholder="Image URL"
+                className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+              />
+              <textarea
+                name="ingredients"
+                defaultValue={ingredients.join(", ")}
+                required
+                placeholder="Ingredients (comma separated)"
+                className="textarea textarea-bordered w-full bg-gray-100 rounded-2xl py-3 px-5 border border-gray-300 h-24 resize-y"
+              />
+              <textarea
+                name="instructions"
+                defaultValue={instructions.join(". ")}
+                required
+                placeholder="Instructions (dot separated)"
+                className="textarea textarea-bordered w-full bg-gray-100 rounded-2xl py-3 px-5 border border-gray-300 h-32 resize-y"
+              />
+              <select
+                name="cuisineType"
+                defaultValue={cuisineType}
+                required
+                className="select select-bordered w-full bg-gray-100 rounded-lg py-2 px-5 border border-gray-300"
+              >
+                <option disabled hidden>Select Cuisine Type</option>
+                <option>Italian</option>
+                <option>Mexican</option>
+                <option>Indian</option>
+                <option>Chinese</option>
+                <option>Others</option>
+              </select>
+              <input
+                name="prepTime"
+                type="number"
+                defaultValue={preparationTimeMinutes}
+                required
+                placeholder="Preparation Time (minutes)"
+                className="input input-bordered w-full bg-gray-100 rounded-full py-3 px-5 border border-gray-300"
+              />
+              <div>
+                <label className="block text-lg font-medium mb-3">Categories:</label>
+                <div className="flex flex-wrap gap-x-6 gap-y-3">
+                  {["Breakfast", "Lunch", "Dinner", "Dessert", "Vegan"].map((cat) => (
+                    <label key={cat} className="inline-flex items-center space-x-2">
+                      <input
+                        type="checkbox"
+                        name="categories"
+                        value={cat}
+                        defaultChecked={categories.includes(cat)}
+                        className="form-checkbox h-5 w-5 text-blue-600"
+                      />
+                      <span>{cat}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <button
+                type="submit"
+                className="w-full py-3 px-6 bg-gradient-to-r from-purple-700 to-blue-600 text-white font-bold rounded-full shadow-lg hover:from-purple-800 hover:to-blue-700 transition-all"
+              >
+                Update Recipe
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

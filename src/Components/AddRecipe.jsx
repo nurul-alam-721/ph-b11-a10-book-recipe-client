@@ -39,7 +39,7 @@ const AddRecipe = () => {
     };
 
     try {
-      const res = await fetch("http://localhost:5000/recipes", {
+      const res = await fetch("https://recipe-book-server-navy.vercel.app/recipes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newRecipe),
@@ -68,7 +68,7 @@ const AddRecipe = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-8 bg-blue-50 font-inter">
+    <div className="min-h-screen flex items-center justify-center py-8 font-inter">
       <title>Recipe Book || Add Recipe</title>
       <div className="card w-full max-w-xl shadow-2xl bg-white p-8 rounded-3xl">
         <h2 className="text-3xl font-extrabold text-center mb-8 text-blue-600">

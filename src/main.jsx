@@ -18,7 +18,6 @@ import Profile from "./Pages/Profile.jsx";
 import RecipeDetails from "./Components/RecipeDetails.jsx";
 import TopRecipes from "./Components/TopRecipes.jsx";
 import MyRecipesDetails from "./Components/MyRecipesDetails.jsx";
-import UpdateRecipe from "./Components/UpdateRecipe.jsx";
 import Error from "./Pages/Error.jsx";
 
 const router = createBrowserRouter([
@@ -29,7 +28,7 @@ const router = createBrowserRouter([
       {
         index: true,
         loader: () =>
-          fetch("http://localhost:5000/recipes/top").then((res) =>
+          fetch("https://recipe-book-server-navy.vercel.app/recipes/top").then((res) =>
             res.json()
           ),
         element: <Home />,
@@ -53,7 +52,7 @@ const router = createBrowserRouter([
       {
         path: "all-recipes",
         loader: () =>
-          fetch("http://localhost:5000/recipes").then((res) =>
+          fetch("https://recipe-book-server-navy.vercel.app/recipes").then((res) =>
             res.json()
           ),
         element: <AllRecipes />,
@@ -61,7 +60,7 @@ const router = createBrowserRouter([
       {
         path: "recipes/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:5000/recipes/${params.id}`).then((res) =>
+          fetch(`https://recipe-book-server-navy.vercel.app/recipes/${params.id}`).then((res) =>
             res.json()
           ),
         element: <RecipeDetails />,
@@ -77,7 +76,7 @@ const router = createBrowserRouter([
       {
         path: "my-recipes/:email",
         loader: ({ params }) =>
-          fetch(`http://localhost:5000/recipes/${params.email}`).then((res) =>
+          fetch(`https://recipe-book-server-navy.vercel.app/recipes/${params.email}`).then((res) =>
             res.json()
           ),
         element: (
@@ -97,12 +96,12 @@ const router = createBrowserRouter([
       {
         path: "update-recipe/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:5000/recipes/${params.id}`).then((res) =>
+          fetch(`https://recipe-book-server-navy.vercel.app/recipes/${params.id}`).then((res) =>
             res.json()
           ),
         element: (
           <PrivateRoute>
-            <UpdateRecipe />
+           <MyRecipesDetails></MyRecipesDetails>
           </PrivateRoute>
         ),
       },

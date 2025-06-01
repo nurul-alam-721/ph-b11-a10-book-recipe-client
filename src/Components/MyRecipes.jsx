@@ -10,7 +10,7 @@ const MyRecipes = () => {
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`http://localhost:5000/recipes/user/${user.email}`)
+      fetch(`https://recipe-book-server-navy.vercel.app/recipes/user/${user.email}`)
         .then((res) => res.json())
         .then((data) => setMyRecipes(data));
     }
